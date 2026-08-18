@@ -1,0 +1,1804 @@
+/* =========================================
+   RAILGO - CORE DESIGN SYSTEM & STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.5;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+========================================= */
+
+header {
+    height: 70px;
+    background: linear-gradient(135deg, #072a6b, #0b3d91);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.logo-badge {
+    background: #e11d48;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+nav button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+nav button.active {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
+.page {
+    display: none;
+    min-height: calc(100vh - 70px);
+    padding: 35px 5%;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   COMMON UI ELEMENTS
+========================================= */
+
+.card {
+    background: white;
+    max-width: 850px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.card-title {
+    font-size: 22px;
+    color: #0b3d91;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: #1e293b;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    margin-bottom: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0b63ce;
+    box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.15);
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.primary {
+    background: linear-gradient(135deg, #0b63ce, #084c9d);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(11, 99, 206, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.primary:hover {
+    background: linear-gradient(135deg, #084c9d, #063977);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(11, 99, 206, 0.35);
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.secondary:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+}
+
+.cancel-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* =========================================
+   3D TRAIN HERO (HOME PAGE)
+========================================= */
+
+#home {
+    position: relative;
+    min-height: calc(100vh - 70px);
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(180deg, #061b3d 0%, #0b4985 45%, #60a5fa 100%);
+}
+
+.train-3d-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.sky-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: 8%;
+    top: 5%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+    animation: skyGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes skyGlow {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.25); opacity: 0.9; }
+}
+
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    filter: blur(2px);
+    animation: cloudMove 25s linear infinite;
+}
+
+.cloud::before, .cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before { width: 80px; height: 80px; left: 25px; top: -35px; }
+.cloud::after { width: 100px; height: 100px; right: 20px; top: -45px; }
+.cloud1 { top: 15%; left: -220px; }
+.cloud2 { top: 30%; left: -400px; animation-delay: 8s; }
+
+@keyframes cloudMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(140vw); }
+}
+
+.mountain {
+    position: absolute;
+    bottom: 220px;
+    width: 0;
+    height: 0;
+    border-left: 180px solid transparent;
+    border-right: 180px solid transparent;
+    border-bottom: 260px solid rgba(15, 65, 100, 0.55);
+}
+
+.mountain1 { left: 5%; }
+.mountain2 { right: 5%; border-bottom-color: rgba(8, 55, 90, 0.7); transform: scale(1.3); }
+
+.railway {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 270px;
+    transform: perspective(500px) rotateX(55deg);
+    transform-origin: bottom;
+}
+
+.rail {
+    position: absolute;
+    height: 100%;
+    width: 10px;
+    background: linear-gradient(90deg, #555, #ddd, #555);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.rail1 { left: 39%; }
+.rail2 { right: 39%; }
+
+.sleepers {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sleepers span {
+    width: 32%;
+    height: 15px;
+    background: #4c3022;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+.train-3d {
+    position: absolute;
+    bottom: 125px;
+    left: -700px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    transform: perspective(900px) rotateY(-8deg) rotateX(3deg) scale(0.95);
+    animation: trainDrive 15s linear infinite;
+    filter: drop-shadow(0 20px 15px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes trainDrive {
+    0% { left: -700px; }
+    100% { left: calc(100% + 200px); }
+}
+
+.engine {
+    position: relative;
+    width: 260px;
+    height: 115px;
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    border-radius: 15px 25px 8px 8px;
+    transform: rotateY(-8deg);
+    box-shadow: inset 0 8px 10px rgba(255, 255, 255, 0.25), inset -10px -10px 15px rgba(0, 0, 0, 0.4);
+}
+
+.engine-top {
+    position: absolute;
+    top: -30px;
+    left: 25px;
+    width: 180px;
+    height: 35px;
+    background: linear-gradient(135deg, #fb7185, #be123c);
+    border-radius: 15px 15px 0 0;
+    transform: perspective(400px) rotateX(20deg);
+}
+
+.engine-window {
+    position: absolute;
+    top: 15px;
+    left: 30px;
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(135deg, #091d35, #38bdf8);
+    border: 4px solid #ddd;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    box-shadow: inset 0 0 10px #000;
+}
+
+.engine-light {
+    position: absolute;
+    right: 10px;
+    top: 45px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px 8px #fff;
+}
+
+.engine-body {
+    position: absolute;
+    bottom: 20px;
+    left: 110px;
+    font-size: 18px;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.wheel, .coach-wheel {
+    position: absolute;
+    bottom: -25px;
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, #999 0 20%, #222 22% 55%, #555 57% 70%, #111 72%);
+    border: 5px solid #111;
+    border-radius: 50%;
+    animation: wheelRotate 0.5s linear infinite;
+}
+
+.wheel1 { left: 40px; }
+.wheel2 { right: 35px; }
+
+@keyframes wheelRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.coach {
+    position: relative;
+    width: 230px;
+    height: 100px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    border-radius: 8px;
+    box-shadow: inset 0 7px 8px rgba(255, 255, 255, 0.25), inset 0 -10px 15px rgba(0, 0, 0, 0.4);
+}
+
+.coach-window {
+    display: inline-block;
+    width: 48px;
+    height: 35px;
+    margin: 18px 4px;
+    background: linear-gradient(135deg, #081b33, #60a5fa);
+    border: 3px solid #ddd;
+    border-radius: 5px;
+    box-shadow: inset 0 0 8px #000;
+}
+
+.coach-door {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    width: 30px;
+    height: 70px;
+    background: #0f274a;
+    border: 3px solid #aaa;
+    border-bottom: none;
+}
+
+.wheel3 { left: 25px; }
+.wheel4 { right: 25px; }
+.wheel5 { left: 25px; }
+.wheel6 { right: 25px; }
+
+/* =========================================
+   HERO CONTENT & SEARCH BOX
+========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 20;
+    min-height: 650px;
+    padding: 70px 6% 80px;
+    color: white;
+    background: linear-gradient(90deg, rgba(3, 18, 42, 0.95), rgba(3, 18, 42, 0.6), rgba(3, 18, 42, 0.1));
+}
+
+.hero-text {
+    max-width: 680px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.hero-text h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.hero-text h1 span {
+    display: block;
+    color: #38bdf8;
+}
+
+.hero-text p {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 620px;
+    color: #e2e8f0;
+}
+
+/* =========================================
+   SEARCH BOX & QUICK QUOTA TABS
+========================================= */
+
+.search-container {
+    max-width: 1100px;
+    margin-top: 35px;
+    background: rgba(255, 255, 255, 0.98);
+    color: #0f172a;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    padding: 24px;
+    backdrop-filter: blur(16px);
+}
+
+.quota-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    overflow-x: auto;
+}
+
+.quota-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.quota-tab:hover {
+    border-color: #0b63ce;
+    color: #0b63ce;
+}
+
+.quota-tab.active {
+    background: #0b63ce;
+    color: white;
+    border-color: #0b63ce;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 45px 1.2fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.swap-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #0b63ce;
+    margin-bottom: 15px;
+}
+
+.swap-btn:hover {
+    background: #0b63ce;
+    color: white;
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   TRAIN CARDS & CLASS AVAILABILITY
+========================================= */
+
+.train-card {
+    background: white;
+    margin: 20px auto;
+    padding: 22px 26px;
+    border-radius: 16px;
+    max-width: 1000px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.train-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.train-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.train-name-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.train-type-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.tag-vande { background: #dbeafe; color: #1e40af; }
+.tag-rajdhani { background: #fee2e2; color: #991b1b; }
+.tag-superfast { background: #dcfce7; color: #166534; }
+.tag-express { background: #fef3c7; color: #92400e; }
+
+.train-runs-on {
+    font-size: 12px;
+    color: #64748b;
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.run-day {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+.run-day.active {
+    background: #10b981;
+    color: white;
+}
+
+.train-schedule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.schedule-station {
+    text-align: left;
+}
+
+.schedule-station.right {
+    text-align: right;
+}
+
+.schedule-station .time {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.schedule-station .stn-name {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.schedule-duration {
+    text-align: center;
+}
+
+.duration-line {
+    width: 140px;
+    height: 2px;
+    background: #cbd5e1;
+    position: relative;
+    margin: 6px auto;
+}
+
+.duration-line::after {
+    content: "🚆";
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 10px);
+    font-size: 14px;
+}
+
+/* Class Availabilities on Train Cards */
+.class-avail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.class-avail-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.class-avail-card:hover {
+    border-color: #0b63ce;
+    background: #f0f7ff;
+    transform: translateY(-2px);
+}
+
+.class-avail-card.selected {
+    border-color: #0b63ce;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px #0b63ce;
+}
+
+.class-code {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b3d91;
+    display: flex;
+    justify-content: space-between;
+}
+
+.class-status {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.status-avl { color: #16a34a; }
+.status-rac { color: #d97706; }
+.status-wl { color: #dc2626; }
+
+/* =========================================
+   PASSENGER MULTI-ROW FORM
+========================================= */
+
+.passenger-row {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.passenger-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.remove-pax-btn {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pax-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1.5fr;
+    gap: 12px;
+}
+
+/* =========================================
+   AUTHENTIC COACH BERTH LAYOUT
+========================================= */
+
+.coach-layout-wrapper {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.coach-compartment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 20px repeat(2, 1fr);
+    gap: 10px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.berth-seat {
+    aspect-ratio: 1.2;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.berth-seat:hover:not(:disabled) {
+    border-color: #0b63ce;
+    background: #e0f2fe;
+}
+
+.berth-seat.selected-seat {
+    background: #10b981;
+    color: white;
+    border-color: #059669;
+}
+
+.berth-seat.occupied-seat {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    border-color: #cbd5e1;
+}
+
+.berth-type-tag {
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* =========================================
+   PNR STATUS ENQUIRY
+========================================= */
+
+.pnr-search-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.pnr-result-card {
+    border: 1.5px solid #0b63ce;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.pnr-header {
+    background: linear-gradient(135deg, #072a6b, #0b63ce);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pnr-body {
+    padding: 20px;
+    background: white;
+}
+
+.pax-status-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.pax-status-table th, .pax-status-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.pax-status-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+}
+
+/* =========================================
+   OFFICIAL E-TICKET LAYOUT
+========================================= */
+
+.ticket {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border: 2px solid #0b63ce;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.ticket-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.coach-train-visual {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 12px 0;
+    margin: 15px 0;
+    border-top: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.coach-block {
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.coach-block.user-coach {
+    background: #0b63ce;
+    color: white;
+    border-color: #0b63ce;
+}
+
+/* =========================================
+   HIGH-TECH LIVE RUNNING STATUS & SATELLITE HUD
+========================================= */
+
+.cockpit-hud {
+    background: linear-gradient(135deg, #061838, #0b2f6b);
+    color: white;
+    padding: 24px 28px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 35px rgba(6, 24, 56, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.train-selector-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.train-switch-group {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.train-switch-pill {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.train-switch-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.train-switch-pill.active {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    align-items: center;
+}
+
+.speedo-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 16px 20px;
+    border-radius: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.speedo-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: #38bdf8;
+    line-height: 1;
+    font-family: monospace;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.countdown-box {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1.5px solid #10b981;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.digital-clock {
+    font-family: monospace;
+    font-size: 26px;
+    font-weight: 800;
+    color: #34d399;
+    letter-spacing: 2px;
+}
+
+.journey-progress-container {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 14px 20px;
+    border-radius: 12px;
+}
+
+.progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 35%;
+    background: linear-gradient(90deg, #38bdf8, #10b981);
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.audio-announcement-bar {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.announce-btn {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    transition: all 0.2s;
+}
+
+.announce-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+}
+
+.tracking-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 25px;
+}
+
+.map.satellite-radar {
+    background: #09172e;
+    color: white;
+    min-height: 560px;
+    border-radius: 20px;
+    position: relative;
+    padding: 30px 24px;
+    box-shadow: 0 10px 35px rgba(9, 23, 46, 0.25);
+    border: 1px solid #1e293b;
+    overflow: hidden;
+}
+
+.map.satellite-radar .route-line {
+    position: absolute;
+    width: 6px;
+    height: 420px;
+    background: linear-gradient(180deg, #10b981 0%, #38bdf8 60%, #475569 100%);
+    left: 45px;
+    top: 70px;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.map.satellite-radar .station {
+    position: absolute;
+    left: 45px;
+    background: #0f172a;
+    border: 3px solid #38bdf8;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.map.satellite-radar .station.passed {
+    border-color: #10b981;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.map.satellite-radar .station::after {
+    content: attr(data-name);
+    position: absolute;
+    left: 30px;
+    top: -2px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #f1f5f9;
+}
+
+.map.satellite-radar #trainMarker {
+    position: absolute;
+    left: 26px;
+    top: 70px;
+    font-size: 32px;
+    z-index: 10;
+    transition: top 2s ease-in-out;
+    filter: drop-shadow(0 0 14px #38bdf8);
+}
+
+.station-table-box {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.station-timetable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.station-timetable-table th, .station-timetable-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    text-align: left;
+}
+
+.station-timetable-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.stn-status-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.stn-passed { background: #dcfce7; color: #166534; }
+.stn-current { background: #dbeafe; color: #1e40af; }
+.stn-upcoming { background: #f1f5f9; color: #64748b; }
+
+/* =========================================
+   FOOD ORDERING & E-CATERING
+========================================= */
+
+.delivery-info-bar {
+    background: linear-gradient(135deg, #0b3d91, #1e40af);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(11, 61, 145, 0.15);
+}
+
+.delivery-info-bar label {
+    color: #93c5fd;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.delivery-info-bar input, .delivery-info-bar select {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    margin-bottom: 0;
+    border-radius: 8px;
+}
+
+.delivery-info-bar input::placeholder {
+    color: #bfdbfe;
+}
+
+.delivery-info-bar select option {
+    background: #0f172a;
+    color: white;
+}
+
+.food-filter-container {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.food-cat-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-top: 12px;
+}
+
+.food-cat-btn {
+    padding: 8px 16px;
+    border-radius: 25px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.food-cat-btn:hover {
+    border-color: #0b63ce;
+    color: #0b63ce;
+}
+
+.food-cat-btn.active {
+    background: #0b63ce;
+    color: white;
+    border-color: #0b63ce;
+}
+
+.diet-filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.diet-badge-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1.5px solid #cbd5e1;
+    background: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.diet-badge-btn.active-veg {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+}
+
+.diet-badge-btn.active-nonveg {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.diet-badge-btn.active-all {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: white;
+}
+
+.food-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.food-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.food-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+}
+
+.food-image {
+    height: 120px;
+    display: grid;
+    place-items: center;
+    font-size: 60px;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.diet-dot {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #16a34a;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    background: white;
+}
+
+.diet-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+}
+
+.diet-dot.non-veg {
+    border-color: #dc2626;
+}
+
+.diet-dot.non-veg::after {
+    border-radius: 0;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #dc2626;
+    background: transparent;
+}
+
+.rating-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    background: #0b63ce;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 7px 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.qty-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.qty-count {
+    padding: 0 6px;
+    font-size: 14px;
+}
+
+.cart {
+    max-width: 800px;
+    margin: 35px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.food-tracker-box {
+    background: #f8fafc;
+    border: 1.5px solid #10b981;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 25px;
+}
+
+.food-step-tracker {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    position: relative;
+}
+
+.food-step-node {
+    text-align: center;
+    position: relative;
+}
+
+.food-step-node .node-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    margin: 0 auto 8px;
+    transition: all 0.3s;
+}
+
+.food-step-node.active .node-icon {
+    background: #10b981;
+    color: white;
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.2);
+}
+
+.food-step-node.pending .node-icon {
+    background: #0b63ce;
+    color: white;
+    animation: pulseNode 1.5s infinite;
+}
+
+@keyframes pulseNode {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* =========================================
+   PAYMENT & COUPONS
+========================================= */
+
+.coupon-box {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0 20px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-methods button {
+    flex: 1;
+    padding: 13px;
+    border: 1.5px solid #cbd5e1;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.payment-methods button:hover {
+    border-color: #0b63ce;
+}
+
+.payment-methods button.active {
+    background: #0b63ce;
+    color: white;
+    border-color: #0b63ce;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+    .swap-btn {
+        display: none;
+    }
+    .tracking-grid {
+        grid-template-columns: 1fr;
+    }
+    .pax-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+    .hero-text h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        height: auto;
+        padding: 12px 4%;
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav {
+        justify-content: center;
+    }
+    nav button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    .pax-fields {
+        grid-template-columns: 1fr;
+    }
+    .ticket {
+        padding: 20px;
+    }
+    .ticket-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+@media print {
+    header, nav, .primary, .secondary, footer, button, .floating-sos-btn, .sos-header-btn {
+        display: none !important;
+    }
+    .page {
+        display: none !important;
+    }
+    #ticket {
+        display: block !important;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+}
+
+/* =========================================
+   EMERGENCY SOS & HELPLINE CALLING SYSTEM
+========================================= */
+
+.sos-header-btn {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    animation: sosPulse 1.8s infinite;
+    transition: all 0.2s;
+}
+
+.sos-header-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+}
+
+@keyframes sosPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.floating-sos-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid white;
+    animation: floatSos 3s ease-in-out infinite;
+    transition: all 0.25s;
+}
+
+.floating-sos-btn:hover {
+    transform: scale(1.08) translateY(-3px);
+    box-shadow: 0 12px 30px rgba(239, 68, 68, 0.7);
+}
+
+@keyframes floatSos {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* SOS Modal Overlay & Content */
+.sos-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sos-modal-overlay.active {
+    display: flex;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.sos-modal-content {
+    background: white;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 28px;
+    border: 2px solid #ef4444;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    position: relative;
+}
+
+.sos-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #fecaca;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.close-sos-btn {
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.close-sos-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.sos-call-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.sos-call-card {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.2s;
+}
+
+.sos-call-card:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.15);
+}
+
+.sos-call-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.sos-dispatch-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+}

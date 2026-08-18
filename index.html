@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailGo - Smart Train Booking & Live IRCTC Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP HEADER & NAVIGATION -->
+    <header>
+        <div class="logo" onclick="showPage('home')">
+            🚆 RailGo <span class="logo-badge">IRCTC Partner</span>
+        </div>
+        <nav id="mainNav">
+            <button id="nav-home" class="active" onclick="showPage('home')">🏠 Search Trains</button>
+            <button id="nav-booking" onclick="showPage('booking')">🎫 Book Ticket</button>
+            <button id="nav-pnr" onclick="showPage('pnr')">🔍 PNR Status</button>
+            <button id="nav-tracking" onclick="showPage('tracking')">🚉 Live Tracking</button>
+            <button id="nav-history" onclick="showPage('history')">📋 My Bookings</button>
+            <button id="nav-cancellation" onclick="showPage('cancellation')">❌ Cancel Ticket</button>
+            <button id="nav-food" onclick="showPage('food')">🍱 Food Order</button>
+            <button id="nav-notifications" onclick="showPage('notifications')">🔔 Alerts</button>
+        </nav>
+        <button type="button" class="sos-header-btn" onclick="openSosModal()">
+            🚨 SOS 139
+        </button>
+    </header>
+
+    <!-- =========================================
+         1. HOME PAGE - HERO, SEARCH & TRAIN RESULTS
+         ========================================= -->
+    <section id="home" class="page active">
+
+        <!-- 3D TRAIN SCENIC BACKGROUND -->
+        <div class="train-3d-background">
+            <div class="sky-glow"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="mountain mountain1"></div>
+            <div class="mountain mountain2"></div>
+
+            <!-- Railway Tracks -->
+            <div class="railway">
+                <div class="rail rail1"></div>
+                <div class="rail rail2"></div>
+                <div class="sleepers">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- 3D Moving Train -->
+            <div class="train-3d">
+                <div class="engine">
+                    <div class="engine-top"></div>
+                    <div class="engine-window">🚆</div>
+                    <div class="engine-light"></div>
+                    <div class="engine-body"><span>RAILGO</span></div>
+                    <div class="wheel wheel1"></div>
+                    <div class="wheel wheel2"></div>
+                </div>
+                <div class="coach">
+                    <div class="coach-window"></div>
+                    <div class="coach-window"></div>
+                    <div class="coach-window"></div>
+                    <div class="coach-door"></div>
+                    <div class="coach-wheel wheel3"></div>
+                    <div class="coach-wheel wheel4"></div>
+                </div>
+                <div class="coach">
+                    <div class="coach-window"></div>
+                    <div class="coach-window"></div>
+                    <div class="coach-window"></div>
+                    <div class="coach-door"></div>
+                    <div class="coach-wheel wheel5"></div>
+                    <div class="coach-wheel wheel6"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO CONTENT -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">🚆 OFFICIAL IRCTC AUTHORISED RESERVATION PORTAL</span>
+                <h1>
+                    Book Confirmed
+                    <span>Train Tickets</span>
+                </h1>
+                <p>
+                    Real-time seat availability, live PNR prediction, instant Tatkal booking,
+                    berth selection, GPS live tracking, and hygienic pantry meals delivered right to your seat.
+                </p>
+            </div>
+
+            <!-- SMART SEARCH BOX -->
+            <div class="search-container">
+                <!-- Quota Filter Tabs -->
+                <div class="quota-tabs">
+                    <button type="button" class="quota-tab active" onclick="setQuota('GN', this)">General (GN)</button>
+                    <button type="button" class="quota-tab" onclick="setQuota('TQ', this)">⚡ Tatkal (TQ)</button>
+                    <button type="button" class="quota-tab" onclick="setQuota('LD', this)">👩 Ladies (LD)</button>
+                    <button type="button" class="quota-tab" onclick="setQuota('SS', this)">👴 Senior Citizen
+                        (SS)</button>
+                    <button type="button" class="quota-tab" onclick="setQuota('PT', this)">💎 Premium Tatkal
+                        (PT)</button>
+                </div>
+
+                <div class="search-grid">
+                    <div>
+                        <label for="source">🚉 From Station</label>
+                        <input id="source" list="stationsList" placeholder="Source station (e.g. Bengaluru - SBC)"
+                            value="Bengaluru (SBC)">
+                    </div>
+
+                    <div class="swap-btn" title="Swap Stations" onclick="swapStations(false)">
+                        ⇄
+                    </div>
+
+                    <div>
+                        <label for="destination">🏁 To Station</label>
+                        <input id="destination" list="stationsList" placeholder="Destination (e.g. Belagavi - BGM)"
+                            value="Belagavi (BGM)">
+                    </div>
+
+                    <div>
+                        <label for="journeyDate">📅 Date of Journey</label>
+                        <input type="date" id="journeyDate">
+                    </div>
+
+                    <button class="primary" id="searchBtn" style="height: 48px; margin-bottom: 15px;"
+                        onclick="searchTrains()">
+                        🔍 Find Trains
+                    </button>
+                </div>
+
+                <datalist id="stationsList">
+                    <option value="Bengaluru (SBC)">
+                    <option value="Belagavi (BGM)">
+                    <option value="Mysuru (MYS)">
+                    <option value="Hubballi (UBL)">
+                    <option value="Dharwad (DWR)">
+                    <option value="Davangere (DVG)">
+                    <option value="Tumakuru (TK)">
+                    <option value="Chennai Central (MAS)">
+                    <option value="Hyderabad (HYB)">
+                    <option value="Mumbai CSMT (CSMT)">
+                    <option value="Pune Junction (PUNE)">
+                    <option value="New Delhi (NDLS)">
+                    <option value="Goa Madgaon (MAO)">
+                </datalist>
+            </div>
+        </div>
+
+        <!-- Dynamic Train Search Results -->
+        <div id="trainResults" style="padding: 10px 5% 50px;"></div>
+    </section>
+
+    <!-- =========================================
+         2. BOOKING PAGE
+         ========================================= -->
+    <section id="booking" class="page">
+        <div class="card" style="max-width: 950px;">
+            <div class="card-title">🎫 Fast Track Train Reservation</div>
+            <div class="card-subtitle">Select your route, travel class, and quota to get instant confirmed seats.</div>
+
+            <div class="search-grid" style="margin-bottom: 20px;">
+                <div>
+                    <label for="bookingSource">🚉 From Station</label>
+                    <input id="bookingSource" list="stationsList" placeholder="Source station" value="Bengaluru (SBC)">
+                </div>
+
+                <div class="swap-btn" title="Swap Stations" onclick="swapStations(true)">
+                    ⇄
+                </div>
+
+                <div>
+                    <label for="bookingDestination">🏁 To Station</label>
+                    <input id="bookingDestination" list="stationsList" placeholder="Destination station"
+                        value="Belagavi (BGM)">
+                </div>
+
+                <div>
+                    <label for="bookingDate">📅 Travel Date</label>
+                    <input id="bookingDate" type="date">
+                </div>
+
+                <button class="primary" style="height: 48px; margin-bottom: 15px;" onclick="startBooking()">
+                    Search & Book
+                </button>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 25px;">
+                <div
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 6px;">⚡</div>
+                    <strong>Zero Convenience Fee</strong>
+                    <p style="font-size: 12px; color: #64748b; margin-top: 4px;">Book with direct IRCTC gateway</p>
+                </div>
+                <div
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 6px;">💺</div>
+                    <strong>Guaranteed Berth Choice</strong>
+                    <p style="font-size: 12px; color: #64748b; margin-top: 4px;">Pick LB, MB, UB or Side Berths</p>
+                </div>
+                <div
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 6px;">🔄</div>
+                    <strong>Instant Auto Refund</strong>
+                    <p style="font-size: 12px; color: #64748b; margin-top: 4px;">Full refund on cancellation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         3. PASSENGER DETAILS PAGE (MULTI-PAX)
+         ========================================= -->
+    <section id="passenger" class="page">
+        <div class="card" style="max-width: 900px;">
+            <div class="card-title">👤 Passenger Details & Berth Preferences</div>
+            <div class="card-subtitle">Add passengers traveling together (Max 6 per booking). Senior citizen concession
+                available.</div>
+
+            <div id="passengerListContainer">
+                <!-- Passenger rows generated dynamically -->
+            </div>
+
+            <button type="button" class="secondary" style="margin-bottom: 25px;" onclick="addPassengerRow()">
+                ➕ Add Another Passenger
+            </button>
+
+            <div style="border-top: 1px dashed #cbd5e1; padding-top: 20px; margin-top: 10px;">
+                <h4 style="margin-bottom: 15px; color: #0b3d91;">📱 Contact & E-Ticket Delivery</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label for="contactMobile">Mobile Number (SMS & WhatsApp E-Ticket)</label>
+                        <input type="tel" id="contactMobile" placeholder="10-digit mobile" maxlength="10"
+                            value="9876543210" required>
+                    </div>
+                    <div>
+                        <label for="contactEmail">Email Address (E-Ticket PDF Copy)</label>
+                        <input type="email" id="contactEmail" placeholder="e.g. traveller@gmail.com"
+                            value="traveller@gmail.com" required>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 15px;">
+                <button class="secondary" onclick="showPage('home')">← Back to Search</button>
+                <button class="primary" style="flex: 1;" onclick="savePassengers()">Continue to Select Class →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         4. CLASS SELECTION PAGE
+         ========================================= -->
+    <section id="class" class="page">
+        <div class="card" style="max-width: 900px;">
+            <div class="card-title">🛋️ Choose Coach Accommodation Class</div>
+            <div class="card-subtitle">Select the class for all booked passengers. Prices include all passenger counts.
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div class="class-avail-card" style="padding: 20px;" onclick="selectClass('Sleeper (SL)')">
+                    <div class="class-code"><span>SL</span> <span id="classPriceSL">₹420</span></div>
+                    <div style="font-weight: 700; margin: 6px 0;">Sleeper Class</div>
+                    <small style="color: #64748b; display: block;">Non-AC 3-Tier Coach • Open window</small>
+                    <div class="class-status status-avl" style="margin-top: 12px;">● AVAILABLE 48 SEATS</div>
+                </div>
+
+                <div class="class-avail-card" style="padding: 20px;" onclick="selectClass('AC 3 Tier (3A)')">
+                    <div class="class-code"><span>3A</span> <span id="classPrice3A">₹1,120</span></div>
+                    <div style="font-weight: 700; margin: 6px 0;">AC 3-Tier</div>
+                    <small style="color: #64748b; display: block;">Air Conditioned • Bedroll & Blanket provided</small>
+                    <div class="class-status status-avl" style="margin-top: 12px;">● AVAILABLE 24 SEATS</div>
+                </div>
+
+                <div class="class-avail-card" style="padding: 20px;" onclick="selectClass('AC 2 Tier (2A)')">
+                    <div class="class-code"><span>2A</span> <span id="classPrice2A">₹1,680</span></div>
+                    <div style="font-weight: 700; margin: 6px 0;">AC 2-Tier</div>
+                    <small style="color: #64748b; display: block;">Spacious 2-Tier • Privacy Curtains</small>
+                    <div class="class-status status-avl" style="margin-top: 12px;">● AVAILABLE 12 SEATS</div>
+                </div>
+
+                <div class="class-avail-card" style="padding: 20px;" onclick="selectClass('Executive First AC (1A)')">
+                    <div class="class-code"><span>1A</span> <span id="classPrice1A">₹2,850</span></div>
+                    <div style="font-weight: 700; margin: 6px 0;">First Class AC</div>
+                    <small style="color: #64748b; display: block;">Private Lockable Coupe • Luxury Service</small>
+                    <div class="class-status status-rac" style="margin-top: 12px;">● RAC 4 (High Confirm)</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <button class="secondary" onclick="showPage('passenger')">← Back to Passengers</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         5. COACH BERTH SELECTION PAGE
+         ========================================= -->
+    <section id="seats" class="page">
+        <div class="card" style="max-width: 900px;">
+            <div class="card-title">💺 Interactive Coach Berth Layout</div>
+            <div class="card-subtitle">
+                Please pick <strong id="seatsNeededCount" style="color: #0b63ce;">1</strong> seat(s) on the coach map
+                below.
+            </div>
+
+            <!-- Seat Legend -->
+            <div style="display: flex; gap: 20px; margin-bottom: 20px; font-size: 13px; font-weight: 600;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <span
+                        style="width: 16px; height: 16px; background: white; border: 1.5px solid #cbd5e1; border-radius: 4px; display: inline-block;"></span>
+                    Available
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <span
+                        style="width: 16px; height: 16px; background: #10b981; border-radius: 4px; display: inline-block;"></span>
+                    Selected
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <span
+                        style="width: 16px; height: 16px; background: #e2e8f0; border-radius: 4px; display: inline-block;"></span>
+                    Booked / Occupied
+                </div>
+            </div>
+
+            <!-- Coach Visualizer Container -->
+            <div class="coach-layout-wrapper">
+                <div
+                    style="text-align: center; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 12px;">
+                    ⬅ ENGINE DIRECTION • COACH S4 / B2
+                </div>
+                <div id="seatContainer" class="coach-compartment-grid">
+                    <!-- Berths generated by script.js -->
+                </div>
+            </div>
+
+            <div
+                style="background: #eef4fc; border: 1px solid #bfdbfe; padding: 15px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="color: #64748b; font-size: 13px;">Selected Berths:</span>
+                    <strong id="selectedSeat" style="color: #0b63ce; font-size: 16px; display: block;">None</strong>
+                </div>
+                <button class="secondary" style="font-size: 12px; padding: 6px 12px;" onclick="autoAssignSeats()">⚡ Auto
+                    Assign Berths</button>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button class="secondary" onclick="showPage('class')">← Back</button>
+                <button class="primary" style="flex: 1;" onclick="continuePayment()">Proceed to Checkout →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         6. PAYMENT & CHECKOUT PAGE
+         ========================================= -->
+    <section id="payment" class="page">
+        <div class="card" style="max-width: 800px;">
+            <div class="card-title">💳 Fare Breakdown & Secure Checkout</div>
+            <div class="card-subtitle">Review fare details, apply coupon codes, and select your payment mode.</div>
+
+            <!-- Detailed Fare Summary Table -->
+            <div
+                style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;">
+                    <span style="color: #64748b;">Base Fare (<span id="payPaxCount">1</span> Passenger):</span>
+                    <strong id="payBaseFare">₹850</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;">
+                    <span style="color: #64748b;">Reservation & Superfast Charge:</span>
+                    <span>₹40</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px;">
+                    <span style="color: #64748b;">GST (5% on AC):</span>
+                    <span id="payGstAmount">₹45</span>
+                </div>
+                <div id="discountRow"
+                    style="display: none; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #16a34a;">
+                    <span>Promo Discount Applied:</span>
+                    <strong id="payDiscountAmount">-₹50</strong>
+                </div>
+                <div
+                    style="border-top: 1px dashed #cbd5e1; margin-top: 12px; padding-top: 12px; display: flex; justify-content: space-between; font-size: 18px;">
+                    <strong>Total Amount Payable:</strong>
+                    <strong id="payTotalAmount" style="color: #0b63ce; font-size: 22px;">₹850</strong>
+                </div>
+            </div>
+
+            <!-- Coupon Code Section -->
+            <label for="couponInput">Have a Promo / Voucher Code?</label>
+            <div class="coupon-box">
+                <input id="couponInput" placeholder="Try 'RAIL50' or 'FIRSTTRIP'" style="margin: 0;">
+                <button type="button" class="secondary" onclick="applyCoupon()">Apply</button>
+            </div>
+            <div id="couponMessage" style="font-size: 13px; margin-top: -12px; margin-bottom: 15px;"></div>
+
+            <!-- Payment Methods -->
+            <label>Select Payment Mode</label>
+            <div class="payment-methods">
+                <button type="button" id="payMethodUPI" class="pay-btn active" onclick="paymentMethod('UPI')">⚡ UPI /
+                    QR</button>
+                <button type="button" id="payMethodCard" class="pay-btn" onclick="paymentMethod('Card')">💳 Debit/Credit
+                    Card</button>
+                <button type="button" id="payMethodBank" class="pay-btn" onclick="paymentMethod('NetBanking')">🏦 Net
+                    Banking</button>
+            </div>
+
+            <div id="paymentForm">
+                <!-- Payment form filled via script.js -->
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                <button class="secondary" onclick="showPage('seats')">← Back</button>
+                <button class="primary" style="flex: 1;" onclick="makePayment()">🔒 Authorize & Confirm Booking</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         7. OFFICIAL E-TICKET PAGE
+         ========================================= -->
+    <section id="ticket" class="page">
+        <div class="ticket">
+            <div class="ticket-header">
+                <div>
+                    <div style="font-size: 20px; font-weight: 800; color: #0b3d91;">🚆 INDIAN RAILWAYS - E-TICKET</div>
+                    <small style="color: #64748b;">Electronic Reservation Slip (ERS) • IRCTC Partner</small>
+                </div>
+                <div style="text-align: right;">
+                    <span
+                        style="background: #dcfce7; color: #16a34a; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 13px;">
+                        ● CONFIRMED
+                    </span>
+                    <small style="display: block; color: #64748b; margin-top: 4px;">Gate: Verified</small>
+                </div>
+            </div>
+
+            <div id="ticketDetails">
+                <!-- Filled dynamically by generateTicket() -->
+            </div>
+
+            <div
+                style="margin: 20px 0; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
+                <strong>⚠️ Passenger Safety & Travel Guidelines:</strong><br>
+                1. Please carry original Government ID (Aadhaar / Voter ID / Passport / Driving License).<br>
+                2. Reservation chart is prepared 4 hours prior to train departure.<br>
+                3. Fully confirmed e-ticket passengers are permitted on board.
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; justify-content: center;">
+                <button class="primary" onclick="window.print()">🖨️ Print / Download PDF E-Ticket</button>
+                <button class="secondary" onclick="showPage('tracking')">🚉 Track Live GPS</button>
+                <button class="secondary" onclick="showPage('food')">🍱 Order Food on Train</button>
+                <button class="secondary" onclick="showPage('home')">🏠 Book Another Journey</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         8. PNR STATUS ENQUIRY PAGE
+         ========================================= -->
+    <section id="pnr" class="page">
+        <div class="card" style="max-width: 850px;">
+            <div class="card-title">🔍 PNR Status & Confirmation Probability</div>
+            <div class="card-subtitle">Enter your 10-digit Passenger Name Record (PNR) to check live reservation status
+                and charting.</div>
+
+            <div class="pnr-search-bar">
+                <input id="pnrSearchInput" placeholder="Enter 10-digit PNR Number (e.g. 4829104829)" maxlength="10"
+                    style="margin: 0;">
+                <button class="primary" onclick="checkPnrStatus()">Check Status</button>
+            </div>
+
+            <div id="pnrResultContainer">
+                <!-- Populated dynamically by checkPnrStatus() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         9. BOOKING HISTORY PAGE
+         ========================================= -->
+    <section id="history" class="page">
+        <div class="card" style="max-width: 900px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <div class="card-title" style="margin: 0;">📋 My Booked Journeys</div>
+                    <div class="card-subtitle" style="margin: 0;">View all your confirmed and past train reservations.
+                    </div>
+                </div>
+                <button class="cancel-btn" onclick="showPage('cancellation')">Cancel a Ticket</button>
+            </div>
+            <div id="bookingHistory">
+                <!-- Bookings loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         10. CANCELLATION & REFUND PAGE
+         ========================================= -->
+    <section id="cancellation" class="page">
+        <div class="card" style="max-width: 900px;">
+            <div class="card-title">❌ Ticket Cancellation & Instant Refund</div>
+            <div class="card-subtitle">Select an active ticket to cancel. 100% refund is initiated to the original
+                payment source.</div>
+            <div id="cancelList">
+                <!-- Cancellation list rendered dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         11. SATELLITE GPS TRAIN TELEMETRY COCKPIT
+         ========================================= -->
+    <section id="tracking" class="page">
+        <!-- Live Train Switcher & Status Header -->
+        <div class="cockpit-hud">
+            <div class="train-selector-bar">
+                <div>
+                    <div
+                        style="font-size: 11.5px; color: #38bdf8; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        🛰️ IRCTC SATELLITE TELEMETRY FEED (ISRO NaVIC GPS)
+                    </div>
+                    <h2 id="hudTrainTitle" style="font-size: 24px; font-weight: 800; margin-top: 4px;">
+                        #12627 Karnataka Superfast Express
+                    </h2>
+                </div>
+
+                <div class="train-switch-group">
+                    <button type="button" class="train-switch-pill active"
+                        onclick="switchTrackedTrain('12627', this)">🚆 12627 Karnataka SF</button>
+                    <button type="button" class="train-switch-pill" onclick="switchTrackedTrain('20608', this)">⚡ 20608
+                        Vande Bharat</button>
+                    <button type="button" class="train-switch-pill" onclick="switchTrackedTrain('22692', this)">👑 22692
+                        Rajdhani</button>
+                    <button type="button" class="train-switch-pill" onclick="switchTrackedTrain('16589', this)">🌙 16589
+                        Rani Chennamma</button>
+                </div>
+            </div>
+
+            <!-- Cockpit Telemetry Cards -->
+            <div class="telemetry-grid">
+                <!-- Live Speedometer -->
+                <div class="speedo-card">
+                    <small style="color: #94a3b8; font-weight: 700; text-transform: uppercase; font-size: 11px;">Current
+                        GPS Speed</small>
+                    <div class="speedo-number" id="hudSpeed">108 <span
+                            style="font-size: 16px; font-weight: 600;">km/h</span></div>
+                    <small style="color: #10b981; font-weight: 700; font-size: 11px;">● Max Permissible: 130
+                        km/h</small>
+                </div>
+
+                <!-- Next Station Countdown -->
+                <div class="countdown-box">
+                    <small style="color: #065f46; font-weight: 700; text-transform: uppercase; font-size: 11px;">Next
+                        Station Arrival Countdown</small>
+                    <div class="digital-clock" id="hudCountdown">00:14:28</div>
+                    <small style="color: #047857; font-weight: 600; font-size: 11.5px;" id="hudNextStnName">Approaching
+                        Tumakuru Jnc (PF #2)</small>
+                </div>
+
+                <!-- Locomotive Power Info -->
+                <div
+                    style="background: rgba(255, 255, 255, 0.08); padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); font-size: 13px;">
+                    <div style="color: #94a3b8; font-size: 11px; font-weight: 700; text-transform: uppercase;">Electric
+                        Locomotive Rake</div>
+                    <strong style="color: #f1f5f9; display: block; margin: 4px 0 2px;" id="hudLoco">WAP-7 #30485 (6000
+                        HP)</strong>
+                    <span style="color: #38bdf8; font-size: 12px;">Loco Pilot: S. Kumar • Shed: KJM</span>
+                </div>
+
+                <!-- Weather Telemetry -->
+                <div
+                    style="background: rgba(255, 255, 255, 0.08); padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); font-size: 13px;">
+                    <div style="color: #94a3b8; font-size: 11px; font-weight: 700; text-transform: uppercase;">Next Stop
+                        Weather</div>
+                    <strong style="color: #f1f5f9; display: block; margin: 4px 0 2px;" id="hudWeather">26°C ⛅ Partly
+                        Cloudy</strong>
+                    <span style="color: #38bdf8; font-size: 12px;">Visibility: 10 km • Wind: 12 km/h</span>
+                </div>
+            </div>
+
+            <!-- Linear Journey Progress Bar -->
+            <div class="journey-progress-container">
+                <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700;">
+                    <span id="hudOrigin">Origin: Bengaluru (06:30 AM)</span>
+                    <span id="hudProgressText">122 km / 359 km (34% Traveled)</span>
+                    <span id="hudDestination">Destination: Belagavi (03:45 PM)</span>
+                </div>
+                <div class="progress-track">
+                    <div id="hudProgressBar" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Platform Announcement Bar -->
+        <div class="audio-announcement-bar">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 24px;">📢</span>
+                <div>
+                    <strong>Railway Station Voice Announcement Simulation</strong>
+                    <p style="font-size: 12.5px; color: #64748b; margin: 0;">Play realistic multi-lingual station chimes
+                        and platform arrival alerts.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="announce-btn" onclick="playVoiceAnnouncement()">
+                    🔊 Play Station Announcement
+                </button>
+                <button type="button" class="secondary" style="font-size: 12.5px; padding: 8px 14px;"
+                    onclick="toggleWakeupAlarm()">
+                    🔔 Destination Wake-Up Alert
+                </button>
+            </div>
+        </div>
+
+        <!-- Satellite Radar Map & Interactive Timetable Grid -->
+        <div class="tracking-grid">
+            <!-- Satellite Radar Route Map -->
+            <div class="map satellite-radar">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px;">
+                    <div>
+                        <h3 style="color: #38bdf8; font-size: 17px; margin: 0;">🛰️ NaVIC Satellite Route Tracking</h3>
+                        <small style="color: #94a3b8;">GPS Refresh: Every 5s • Error: &lt; 2 meters</small>
+                    </div>
+                    <span
+                        style="background: #10b981; color: white; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 11px;">
+                        ● SIGNAL STRONG
+                    </span>
+                </div>
+
+                <div class="route-line"></div>
+                <div class="station s1 passed" id="stnNode1" data-name="Bengaluru City (SBC) • Arr: 06:30 AM (PF #4)">
+                </div>
+                <div class="station s2" id="stnNode2" data-name="Tumakuru (TK) • Arr: 07:45 AM (PF #2)"></div>
+                <div class="station s3" id="stnNode3" data-name="Davangere (DVG) • Arr: 10:15 AM (PF #1)"></div>
+                <div class="station s4" id="stnNode4" data-name="Hubballi Jnc (UBL) • Arr: 12:30 PM (PF #3)"></div>
+                <div class="station s5" id="stnNode5" data-name="Dharwad (DWR) • Arr: 01:10 PM (PF #2)"></div>
+                <div class="station s6" id="stnNode6" data-name="Belagavi (BGM) • Arr: 03:45 PM (PF #1)"></div>
+                <div id="trainMarker">🚆</div>
+            </div>
+
+            <!-- Station Timetable & Running Status Table -->
+            <div class="station-table-box">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 15px;">
+                    <div>
+                        <h3 style="color: #0b3d91; font-size: 18px; margin: 0;">Station Timetable & Delays</h3>
+                        <small style="color: #64748b;">Scheduled vs Live GPS Actual Timings</small>
+                    </div>
+                    <span id="delayBadge"
+                        style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 12px;">
+                        ● ON TIME (0 MINS)
+                    </span>
+                </div>
+
+                <table class="station-timetable-table">
+                    <thead>
+                        <tr>
+                            <th>Station (Code)</th>
+                            <th>Sch / Act Arrival</th>
+                            <th>Platform</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stationTimetableBody">
+                        <!-- Dynamic station rows filled by script.js -->
+                    </tbody>
+                </table>
+
+                <div
+                    style="margin-top: 20px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 12.5px; color: #475569;">
+                    <strong>ℹ️ Passenger Advisory:</strong> Coach display boards at intermediate stations will
+                    illuminate 15 minutes before train arrival.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         12. FOOD ORDERING & E-CATERING ON TRAIN
+         ========================================= -->
+    <section id="food" class="page">
+        <div style="text-align: center; margin-bottom: 25px;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 6px; background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">
+                🍱 OFFICIAL IRCTC E-CATERING PARTNER
+            </div>
+            <h1 style="font-size: 32px; color: #0b3d91; margin-bottom: 6px;">Fresh Food Delivery to Train Seat</h1>
+            <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Order hot, hygienic meals from top station
+                restaurants delivered directly to your berth.</p>
+        </div>
+
+        <!-- Train / Seat Delivery Info Bar -->
+        <div class="delivery-info-bar">
+            <div>
+                <label>🚆 Train Number / Name</label>
+                <input id="foodTrainName" value="#12627 Karnataka Superfast Express" placeholder="Train number/name">
+            </div>
+            <div>
+                <label>🚉 Delivery Station</label>
+                <select id="foodDeliveryStation">
+                    <option value="Tumakuru Jnc (Arr: 07:45 AM • PF #2)">Tumakuru Jnc (Arr: 07:45 AM • PF #2)</option>
+                    <option value="Davangere (Arr: 10:15 AM • PF #1)">Davangere (Arr: 10:15 AM • PF #1)</option>
+                    <option value="Hubballi Jnc (Arr: 12:30 PM • PF #3)">Hubballi Jnc (Arr: 12:30 PM • PF #3)</option>
+                    <option value="Dharwad (Arr: 01:10 PM • PF #2)">Dharwad (Arr: 01:10 PM • PF #2)</option>
+                    <option value="Belagavi (Arr: 03:45 PM • PF #1)">Belagavi (Arr: 03:45 PM • PF #1)</option>
+                </select>
+            </div>
+            <div>
+                <label>💺 Coach & Berth / Seat No</label>
+                <input id="foodSeatInfo" value="Coach S4, Berth 21" placeholder="e.g. Coach B2, Seat 34">
+            </div>
+            <div>
+                <label>👤 Passenger Name</label>
+                <input id="foodPassengerName" value="Rahul Sharma" placeholder="Passenger name">
+            </div>
+        </div>
+
+        <!-- Food Search & Filters -->
+        <div class="food-filter-container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="flex: 1; min-width: 260px;">
+                    <input id="foodSearchInput"
+                        placeholder="🔍 Search by dish or cuisine (e.g. Biryani, Thali, Chai, Dosa)..."
+                        style="margin: 0;" oninput="filterFoodMenu()">
+                </div>
+                <div class="diet-filter-group">
+                    <button type="button" class="diet-badge-btn active-all" id="dietAll"
+                        onclick="setDietFilter('ALL', this)">All Cuisines</button>
+                    <button type="button" class="diet-badge-btn" id="dietVeg" onclick="setDietFilter('VEG', this)">🟢
+                        Pure Veg</button>
+                    <button type="button" class="diet-badge-btn" id="dietNonVeg"
+                        onclick="setDietFilter('NONVEG', this)">🔴 Non-Veg</button>
+                    <button type="button" class="diet-badge-btn" id="dietJain" onclick="setDietFilter('JAIN', this)">🌿
+                        Jain Sattvik</button>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="food-cat-tabs">
+                <button type="button" class="food-cat-btn active" onclick="setFoodCategory('ALL', this)">🌟 All
+                    Dishes</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('THALI', this)">🍱 Thalis &
+                    Meals</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('BIRYANI', this)">🍛 Biryanis &
+                    Bowls</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('BREAKFAST', this)">🥞 South Indian
+                    Tiffin</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('SNACKS', this)">🥪 Snacks & Fast
+                    Food</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('DRINKS', this)">☕ Hot Chai & Cold
+                    Drinks</button>
+                <button type="button" class="food-cat-btn" onclick="setFoodCategory('DESSERT', this)">🍨 Sweets &
+                    Desserts</button>
+            </div>
+        </div>
+
+        <!-- Food Menu Grid (Rendered dynamically by script.js) -->
+        <div id="foodMenuGrid" class="food-grid"></div>
+
+        <!-- Food Cart Section -->
+        <div class="cart">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="color: #0b3d91; margin: 0;">🛒 Your Meal Order Tray</h3>
+                <span
+                    style="font-size: 12px; background: #ecfdf5; color: #059669; font-weight: 700; padding: 4px 8px; border-radius: 6px;">🎉
+                    FREE Delivery to Seat</span>
+            </div>
+
+            <div id="cartItems">
+                <p style="color: #64748b;">Your meal tray is empty. Add delicious items from the menu above!</p>
+            </div>
+
+            <!-- Cooking Instructions -->
+            <div style="margin-top: 15px;">
+                <label for="foodCookingNote" style="font-size: 12.5px;">Special Chef Cooking Notes (Optional):</label>
+                <input id="foodCookingNote" placeholder="e.g. Less spicy, extra paper napkins, warm drinking water"
+                    style="margin-bottom: 10px;">
+            </div>
+
+            <!-- Food Coupon -->
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input id="foodCouponInput" placeholder="Try 'HUNGRY50' (₹50 off) or 'FOOD10'" style="margin: 0;">
+                <button type="button" class="secondary" onclick="applyFoodCoupon()">Apply</button>
+            </div>
+            <div id="foodCouponMessage" style="font-size: 12.5px; margin-top: -8px; margin-bottom: 12px;"></div>
+
+            <!-- Bill Breakdown -->
+            <div
+                style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 15px 0;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13.5px;">
+                    <span style="color: #64748b;">Items Subtotal:</span>
+                    <strong id="foodSubtotal">₹0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13.5px;">
+                    <span style="color: #64748b;">GST & Restaurant Charges (5%):</span>
+                    <span id="foodGst">₹0</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13.5px; color: #16a34a;">
+                    <span>Delivery to Coach Seat:</span>
+                    <span style="font-weight: 700;">FREE (₹0)</span>
+                </div>
+                <div id="foodDiscountRow"
+                    style="display: none; justify-content: space-between; margin-bottom: 6px; font-size: 13.5px; color: #16a34a;">
+                    <span>Coupon Discount:</span>
+                    <strong id="foodDiscountAmount">-₹0</strong>
+                </div>
+                <div
+                    style="border-top: 1px dashed #cbd5e1; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; font-size: 18px;">
+                    <strong>Total Amount:</strong>
+                    <strong id="cartTotal" style="color: #0b63ce; font-size: 22px;">₹0</strong>
+                </div>
+            </div>
+
+            <!-- Payment Options -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                <button type="button" class="pay-btn active" id="foodPayUPI" onclick="setFoodPayMethod('UPI', this)"
+                    style="padding: 10px; font-size: 13px;">⚡ Pay via UPI</button>
+                <button type="button" class="pay-btn" id="foodPayCOD" onclick="setFoodPayMethod('COD', this)"
+                    style="padding: 10px; font-size: 13px;">💵 Cash on Seat</button>
+                <button type="button" class="pay-btn" id="foodPayCard" onclick="setFoodPayMethod('CARD', this)"
+                    style="padding: 10px; font-size: 13px;">💳 Card Payment</button>
+            </div>
+
+            <button class="primary" style="width: 100%; font-size: 16px; padding: 14px;" onclick="foodPayment()">
+                🍱 Confirm Meal Order & Deliver to Berth
+            </button>
+
+            <div id="foodStatus" style="margin-top: 15px;"></div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         13. ALERTS & NOTIFICATIONS PAGE
+         ========================================= -->
+    <section id="notifications" class="page">
+        <div class="card" style="max-width: 850px;">
+            <div class="card-title">🔔 Railway Alerts & Important Travel Advisories</div>
+            <div class="card-subtitle">Live announcements, schedule modifications, and passenger safety circulars.</div>
+
+            <div
+                style="background: #f8fafc; border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px;">
+                <strong>🟢 Karnataka SF Express (#12627) Platform #4 Alert</strong>
+                <p style="font-size: 13px; color: #475569; margin-top: 4px;">Train arriving on Platform #4 at Bengaluru
+                    City. Coach S1-S4 positioned near Overbridge #2.</p>
+                <small style="color: #94a3b8;">Updated 10 mins ago • South Western Railway</small>
+            </div>
+
+            <div
+                style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px;">
+                <strong>🍱 E-Catering Services Active</strong>
+                <p style="font-size: 13px; color: #475569; margin-top: 4px;">Onboard hot meal pantry delivery is
+                    operating normally for all Reserved Coaches.</p>
+                <small style="color: #94a3b8;">IRCTC Catering Division</small>
+            </div>
+
+            <div
+                style="background: #f8fafc; border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px;">
+                <strong>⚠️ Valid Photo ID Advisory</strong>
+                <p style="font-size: 13px; color: #475569; margin-top: 4px;">All passengers with digital E-Tickets must
+                    present original Aadhaar / Driving License / Voter ID to the TTE.</p>
+                <small style="color: #94a3b8;">Ministry of Railways Guidelines</small>
+            </div>
+
+            <div
+                style="background: #f8fafc; border-left: 4px solid #6366f1; padding: 14px 18px; border-radius: 8px; margin-bottom: 14px;">
+                <strong>📶 High-Speed RailWire Wi-Fi</strong>
+                <p style="font-size: 13px; color: #475569; margin-top: 4px;">Connect to 'RailWire' network at major
+                    junction stations for complimentary 30-minute high-speed internet.</p>
+                <small style="color: #94a3b8;">RailTel Corporation</small>
+            </div>
+            <!-- 24x7 Emergency Helplines Section -->
+            <div
+                style="background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 12px; padding: 18px; margin-top: 20px;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                        <strong style="color: #991b1b; font-size: 16px;">🚨 Official 24x7 Railway Emergency
+                            Helplines</strong>
+                        <div style="font-size: 12.5px; color: #64748b;">Tap any number below to initiate an immediate
+                            emergency telephone call.</div>
+                    </div>
+                    <button type="button" class="sos-header-btn" onclick="openSosModal()">Open SOS Command</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                    <a href="tel:139"
+                        style="background: white; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">📞</span>
+                        <div><strong>139</strong>
+                            <div style="font-size: 11px; color: #64748b;">RailMadad Helpline</div>
+                        </div>
+                    </a>
+                    <a href="tel:182"
+                        style="background: white; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">👮</span>
+                        <div><strong>182 / 112</strong>
+                            <div style="font-size: 11px; color: #64748b;">RPF Police Security</div>
+                        </div>
+                    </a>
+                    <a href="tel:108"
+                        style="background: white; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">🚑</span>
+                        <div><strong>108 / 139</strong>
+                            <div style="font-size: 11px; color: #64748b;">Medical Emergency</div>
+                        </div>
+                    </a>
+                    <a href="tel:181"
+                        style="background: white; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">👩</span>
+                        <div><strong>181 / 1090</strong>
+                            <div style="font-size: 11px; color: #64748b;">Women Passenger Safety</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING SOS CALLING BUTTON -->
+    <div class="floating-sos-btn" onclick="openSosModal()" title="Instant Emergency & Security Helpline">
+        🚨 Emergency SOS 139
+    </div>
+
+    <!-- =========================================
+         EMERGENCY HELPLINE & SOS MODAL SHEET
+         ========================================= -->
+    <div id="sosModal" class="sos-modal-overlay" onclick="closeSosModalOnBackdrop(event)">
+        <div class="sos-modal-content">
+            <div class="sos-modal-header">
+                <div>
+                    <div
+                        style="display: inline-flex; align-items: center; gap: 6px; background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; margin-bottom: 6px;">
+                        🚨 24x7 ALL-INDIA RAILWAY EMERGENCY COMMAND
+                    </div>
+                    <h2 style="color: #991b1b; font-size: 22px; margin: 0;">Emergency Calling Numbers & In-Train SOS
+                    </h2>
+                </div>
+                <button type="button" class="close-sos-btn" onclick="closeSosModal()">✕</button>
+            </div>
+
+            <!-- Tap to Call Emergency Numbers Grid -->
+            <div class="sos-call-grid">
+                <a href="tel:139" class="sos-call-card">
+                    <div class="sos-call-icon">📞</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 139</strong>
+                        <div style="font-size: 12px; color: #64748b;">RailMadad Central Helpline (Security, Medical,
+                            Complaints)</div>
+                    </div>
+                </a>
+
+                <a href="tel:182" class="sos-call-card">
+                    <div class="sos-call-icon">👮</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 182 / 112</strong>
+                        <div style="font-size: 12px; color: #64748b;">RPF & Police Security (Theft, Crime, Harassment
+                            Prevention)</div>
+                    </div>
+                </a>
+
+                <a href="tel:108" class="sos-call-card">
+                    <div class="sos-call-icon">🚑</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 108 / 139 (1)</strong>
+                        <div style="font-size: 12px; color: #64748b;">Medical Emergency / Doctor at Upcoming Station
+                        </div>
+                    </div>
+                </a>
+
+                <a href="tel:181" class="sos-call-card">
+                    <div class="sos-call-icon">👩</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 181 / 1090</strong>
+                        <div style="font-size: 12px; color: #64748b;">Women Passenger Safety & Meri Saheli Assistance
+                        </div>
+                    </div>
+                </a>
+
+                <a href="tel:155210" class="sos-call-card">
+                    <div class="sos-call-icon">🛡️</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 155210</strong>
+                        <div style="font-size: 12px; color: #64748b;">Cyber Crime & Financial Payment Fraud Alert</div>
+                    </div>
+                </a>
+
+                <a href="tel:1902" class="sos-call-card">
+                    <div class="sos-call-icon">👁️</div>
+                    <div>
+                        <strong style="font-size: 16px; color: #991b1b;">Dial 1902</strong>
+                        <div style="font-size: 12px; color: #64748b;">Railway Vigilance & Anti-Corruption Helpline</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- In-Train Rapid SOS Incident Dispatch -->
+            <div class="sos-dispatch-box">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                    <span style="font-size: 20px;">🚨</span>
+                    <div>
+                        <strong style="font-size: 15px; color: #0f172a;">Live In-Train Incident Dispatch to TTE &
+                            RPF</strong>
+                        <div style="font-size: 12px; color: #64748b;">Send an immediate distress alert to the onboard
+                            train superintendent and station control.</div>
+                    </div>
+                </div>
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px;">
+                    <div>
+                        <label style="font-size: 12px;">Emergency Category</label>
+                        <select id="sosCategory">
+                            <option value="Medical Emergency / Doctor Required">🚑 Medical Emergency (Doctor on Board)
+                            </option>
+                            <option value="Security / Threat / Harassment">👮 Security / Threat / Harassment</option>
+                            <option value="Luggage Theft / Pickpocketing">💼 Luggage Theft / Pickpocketing</option>
+                            <option value="AC / Electrical / Water Failure">⚠️ Coach AC / Electrical / Water Failure
+                            </option>
+                            <option value="Child / Senior Citizen Immediate Assistance">👶 Senior Citizen / Child
+                                Assistance</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px;">Train & Coach / Berth</label>
+                        <input id="sosSeatDetails" value="12627 Karnataka SF • Coach S4, Berth 21"
+                            placeholder="e.g. #12627 Coach B2, Seat 34">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px;">Passenger Mobile Number</label>
+                        <input id="sosMobile" type="tel" value="9876543210" placeholder="10-digit phone">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size: 12px;">Brief Incident Description (Optional)</label>
+                    <input id="sosDescription"
+                        placeholder="e.g. Passenger feeling dizzy, urgent first aid doctor needed at Tumakuru"
+                        style="margin-bottom: 12px;">
+                </div>
+
+                <button type="button" class="primary"
+                    style="background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #dc2626; width: 100%; font-size: 15px; padding: 13px; font-weight: 800;"
+                    onclick="dispatchEmergencySos()">
+                    🚨 Dispatch Instant SOS Alert to RPF & Loco Pilot
+                </button>
+
+                <div id="sosDispatchStatus" style="margin-top: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer
+        style="text-align: center; padding: 25px 5%; color: #64748b; font-size: 13.5px; border-top: 1px solid #e2e8f0; background: white;">
+        <p>© 2026 RailGo Technologies. Official Indian Railways Reservation & Live Telemetry Partner.</p>
+    </footer>
+
+    <!-- MAIN SCRIPT -->
+    <script src="script.js"></script>
+</body>
+
+</html>
